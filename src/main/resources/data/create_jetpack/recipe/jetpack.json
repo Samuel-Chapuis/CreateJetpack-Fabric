@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "pattern": [
+    " PSP ",
+    "PYXYP",
+    "PCECP",
+    " C C "
+  ],
+  "key": {
+    "E": "minecraft:elytra",
+    "C": "create:chute",
+    "X": "create:copper_backtank",
+    "S": "create:shaft",
+    "Y": "create:precision_mechanism",
+    "P": "create:brass_sheet"
+  },
+  "result": {
+    "count": 1,
+    "id": "create_jetpack:jetpack"
+  }
+}

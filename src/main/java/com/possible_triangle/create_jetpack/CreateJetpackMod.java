@@ -1,36 +1,34 @@
 package com.possible_triangle.create_jetpack;
 
 import com.possible_triangle.create_jetpack.compat.TrinketsCompat;
-import net.fabricmc.api.ClientModInitializer;
+import com.possible_triangle.create_jetpack.config.Configs;
+import com.possible_triangle.create_jetpack.flight.JetpackFlightHandler;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public class CreateJetpackMod implements ModInitializer, ClientModInitializer, DataGeneratorEntrypoint {
+public class CreateJetpackMod implements ModInitializer {
 
     public static final String MOD_ID = "create_jetpack";
-    public static final Logger LOGGER = LogManager.getLogger();
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 
     @Override
     public void onInitialize() {
-        Content.INSTANCE.register();
+        Configs.registerServer();
+        Content.register();
+        JetpackFlightHandler.register();
 
-        if(FabricLoader.getInstance().isModLoaded("trinkets")) {
-            TrinketsCompat.INSTANCE.register();
+        if (FabricLoader.getInstance().isModLoaded("trinkets_updated")) {
+            TrinketsCompat.register();
         }
-    }
 
-    @Override
-    public void onInitializeClient() {
-        Content.INSTANCE.clientInit();
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Configs.syncConfig(handler.getPlayer()));
     }
-
-    @Override
-    public void onInitializeDataGenerator(FabricDataGenerator generator) {
-        Content.INSTANCE.setupDatagen(generator);
-    }
-
 }

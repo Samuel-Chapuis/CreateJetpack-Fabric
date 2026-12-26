@@ -1,6 +1,6 @@
 {
 	"credit": "Made with Blockbench",
-	"parent": "create:block/copper_backtank/block",
+	"parent": "minecraft:block/block",
 	"textures": {
 		"particle": "#0"
 	},

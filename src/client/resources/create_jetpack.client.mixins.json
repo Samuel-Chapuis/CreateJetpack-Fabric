@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.possible_triangle.create_jetpack.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BacktankRendererMixin",
+    "NetheriteBacktankFirstPersonRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "create:block/copper_backtank/item",
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "#0",
     "thrusters": "minecraft:block/iron_block"

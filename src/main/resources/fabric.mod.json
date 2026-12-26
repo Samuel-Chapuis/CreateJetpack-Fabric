@@ -3,7 +3,7 @@
   "id": "${mod_id}",
   "version": "${mod_version}",
   "name": "${mod_name}",
-  "description": "",
+  "description": "Adds pressurized-air jetpacks for Create Fly.",
   "authors": [
     "${mod_author}"
   ],
@@ -12,24 +12,31 @@
     "issues": "https://github.com/${repository}/issues"
   },
   "license": "CC0-1.0",
+  "icon": "assets/create_jetpack/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       "com.possible_triangle.create_jetpack.CreateJetpackMod"
     ],
     "client": [
-      "com.possible_triangle.create_jetpack.CreateJetpackMod"
-    ],
-    "fabric-datagen": [
-      "com.possible_triangle.create_jetpack.CreateJetpackMod"
+      "com.possible_triangle.create_jetpack.client.CreateJetpackClient"
     ]
   },
+  "mixins": [
+    "create_jetpack.mixins.json",
+    {
+      "config": "create_jetpack.client.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
-    "fabricloader": ">=0.14",
-    "fabric": "*",
-    "minecraft": "1.20.1",
-    "java": ">=17",
-    "flightlib": "*",
-    "create": ">=0.5.1-j"
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": ">=26.3- <26.4-",
+    "java": ">=25",
+    "create": ">=6.0.9-"
+  },
+  "suggests": {
+    "trinkets_updated": "*"
   }
 }
